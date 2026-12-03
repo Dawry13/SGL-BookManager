@@ -4,7 +4,7 @@ class Database
     private string $host     = 'localhost';
     private string $dbname   = 'dblibreria';
     private string $user     = 'root';
-    private string $password = 'Dawry1330';
+    private string $password = '';
     private string $charset  = 'utf8mb4';
 
     private ?PDO $conexion = null;
