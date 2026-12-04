@@ -25,14 +25,31 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ===== Hero ===== -->
-<section class="hero mb-5">
-    <span class="hero-badge">Bienvenido a BookManager</span>
-    <h1>Descubre un mundo de <span>historias</span></h1>
-    <p>Lee, explora y gestiona los mejores libros de la literatura dominicana desde cualquier lugar.</p>
+<section class="page-hero mb-4">
+    <div>
+        <span class="hero-badge mb-2">Bienvenido a BookManager</span>
+        <h1 class="mb-1">Descubre un mundo de <span>historias</span></h1>
+        <p class="mb-0">Lee, explora y gestiona los mejores libros de la literatura dominicana desde cualquier lugar.</p>
+    </div>
     <a href="views/titulos/index.php" class="btn btn-primary">
         <i class="bi bi-book-half me-2"></i>Explorar Biblioteca<i class="bi bi-arrow-right ms-2"></i>
     </a>
 </section>
+
+<!-- ===== Resumen ===== -->
+<div class="row g-4 mb-5">
+    <?php foreach ($estadisticas as [$label, $valor, $icono]): ?>
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="bi <?= $icono ?>"></i></div>
+                <div>
+                    <div class="stat-label"><?= $label ?></div>
+                    <div class="stat-value"><?= $valor ?></div>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
 
 <!-- ===== Libros destacados ===== -->
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -72,21 +89,6 @@ require_once __DIR__ . '/includes/header.php';
     <?php if (empty($destacados)): ?>
         <div class="col-12 text-center text-secondary py-5">Aún no hay libros registrados.</div>
     <?php endif; ?>
-</div>
-
-<!-- ===== Resumen ===== -->
-<div class="row g-4">
-    <?php foreach ($estadisticas as [$label, $valor, $icono]): ?>
-        <div class="col-xl-3 col-sm-6">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="bi <?= $icono ?>"></i></div>
-                <div>
-                    <div class="stat-label"><?= $label ?></div>
-                    <div class="stat-value"><?= $valor ?></div>
-                </div>
-            </div>
-        </div>
-    <?php endforeach; ?>
 </div>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
